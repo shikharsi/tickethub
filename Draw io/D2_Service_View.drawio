@@ -1,0 +1,148 @@
+<mxfile host="65bd71144e">
+    <diagram id="d2" name="D2 Service View (HLD)">
+        <mxGraphModel dx="498" dy="250" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="900" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="legend" value="LEGEND: blue=service | green=datastore | orange=Kafka | purple=actor | grey=external/infra | solid arrow=sync call | dashed arrow=async event. Rule: a datastore belongs to exactly ONE service." style="text;html=1;whiteSpace=wrap;fontSize=11;fontStyle=2;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="10" width="1100" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="a1" value="Customer" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1">
+                    <mxGeometry x="200" y="50" width="30" height="55" as="geometry"/>
+                </mxCell>
+                <mxCell id="a2" value="Theatre Owner" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1">
+                    <mxGeometry x="330" y="50" width="30" height="55" as="geometry"/>
+                </mxCell>
+                <mxCell id="a3" value="Admin" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1">
+                    <mxGeometry x="460" y="50" width="30" height="55" as="geometry"/>
+                </mxCell>
+                <mxCell id="ui" value="&lt;font color=&quot;#d32727&quot;&gt;Angular 17 SPA&lt;br&gt;(served from CDN / S3)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+                    <mxGeometry x="260" y="150" width="180" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="lb" value="&lt;font color=&quot;#e01515&quot;&gt;Load Balancer (Nginx / ALB)&lt;br&gt;L7, TLS termination&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" parent="1" vertex="1">
+                    <mxGeometry x="260" y="230" width="180" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="gw" value="&lt;font color=&quot;#e81111&quot;&gt;API Gateway (Spring Cloud Gateway)&lt;br&gt;JWT check, rate limit, routing&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+                    <mxGeometry x="240" y="310" width="220" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="kc" value="&lt;font color=&quot;#d21919&quot;&gt;Keycloak&lt;br&gt;OAuth2/OIDC, roles&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" parent="1" vertex="1">
+                    <mxGeometry x="560" y="310" width="160" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="s1" value="&lt;font color=&quot;#e70d0d&quot;&gt;Catalog Svc&lt;br&gt;movies, theatres, shows, layouts&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="440" width="170" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="s2" value="&lt;font color=&quot;#e60f0f&quot;&gt;Booking Svc&lt;br&gt;holds, bookings, My Orders&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+                    <mxGeometry x="230" y="440" width="170" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="s3" value="&lt;font color=&quot;#cc2828&quot;&gt;Payment Svc&lt;br&gt;idempotent payments, refunds&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+                    <mxGeometry x="440" y="440" width="170" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="s4" value="&lt;font color=&quot;#e11414&quot;&gt;User/Profile Svc&lt;br&gt;profile, bookmarks&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+                    <mxGeometry x="650" y="440" width="170" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="s5" value="&lt;font color=&quot;#d52020&quot;&gt;Ticket + Notification Svc&lt;br&gt;PDF+QR, email/SMS/push&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+                    <mxGeometry x="860" y="440" width="170" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="d1" value="&lt;font color=&quot;#ea0606&quot;&gt;Postgres: movie, theatre,&lt;br&gt;screen, seat, show&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=8;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" parent="1" vertex="1">
+                    <mxGeometry x="10" y="560" width="190" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="d1b" value="&lt;font color=&quot;#e01010&quot;&gt;Mongo: layouts (versioned),&lt;br&gt;cast, reviews&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=8;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" parent="1" vertex="1">
+                    <mxGeometry x="10" y="640" width="190" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="d2a" value="&lt;font color=&quot;#ed0c0c&quot;&gt;Postgres: booking, show_seat&lt;br&gt;(partitioned by date), outbox&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=8;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" parent="1" vertex="1">
+                    <mxGeometry x="220" y="560" width="190" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="d2b" value="&lt;font color=&quot;#f20d0d&quot;&gt;Redis: seat bitset, hold hints,&lt;br&gt;rate-limit counters&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=8;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" parent="1" vertex="1">
+                    <mxGeometry x="220" y="640" width="190" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="d3" value="&lt;font color=&quot;#e11919&quot;&gt;Postgres: payment,&lt;br&gt;idempotency_key, outbox&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=8;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" parent="1" vertex="1">
+                    <mxGeometry x="430" y="560" width="190" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="d4" value="&lt;font color=&quot;#ea0606&quot;&gt;Mongo: profile, bookmarks&lt;br&gt;(unique userId+movieId)&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=8;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" parent="1" vertex="1">
+                    <mxGeometry x="640" y="560" width="190" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="d5" value="&lt;font color=&quot;#f20d0d&quot;&gt;MinIO / S3: posters, ticket PDFs&lt;br&gt;Mongo: notification_log&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=8;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" parent="1" vertex="1">
+                    <mxGeometry x="850" y="560" width="190" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="k" value="&lt;font color=&quot;#ed0707&quot;&gt;Kafka topics: show-events | booking-events | payment-events | ticket-events  (key = bookingId / showId, DLQ per consumer)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="740" width="1010" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="pp2" value="&lt;font color=&quot;#bb1111&quot;&gt;Payment Provider (external)&lt;br&gt;sync call + signed webhook&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" parent="1" vertex="1">
+                    <mxGeometry x="780" y="310" width="200" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" style="endArrow=block;html=1;" parent="1" source="a1" target="ui" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" style="endArrow=block;html=1;" parent="1" source="a2" target="ui" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3" style="endArrow=block;html=1;" parent="1" source="a3" target="ui" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e4" value="HTTPS" style="endArrow=block;html=1;" parent="1" source="ui" target="lb" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e5" value="HTTP" style="endArrow=block;html=1;" parent="1" source="lb" target="gw" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e6" value="validate JWT (JWKS)" style="endArrow=block;html=1;dashed=1;" parent="1" source="gw" target="kc" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="g1" value="REST" style="endArrow=block;html=1;" parent="1" source="gw" target="s1" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="g2" value="REST + SSE" style="endArrow=block;html=1;" parent="1" source="gw" target="s2" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="g3" value="REST" style="endArrow=block;html=1;" parent="1" source="gw" target="s3" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="g4" value="REST" style="endArrow=block;html=1;" parent="1" source="gw" target="s4" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="g5" value="REST (blob)" style="endArrow=block;html=1;" parent="1" source="gw" target="s5" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="b1" value="REST: start payment (Idempotency-Key)" style="endArrow=block;html=1;fontSize=10;" parent="1" source="s2" target="s3" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="b2" value="charge" style="endArrow=block;html=1;fontSize=10;" parent="1" source="s3" target="pp2" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="o1" style="endArrow=none;html=1;" parent="1" source="s1" target="d1" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="o2" style="endArrow=none;html=1;" parent="1" source="s1" target="d1b" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="o3" style="endArrow=none;html=1;" parent="1" source="s2" target="d2a" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="o4" style="endArrow=none;html=1;" parent="1" source="s2" target="d2b" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="o5" style="endArrow=none;html=1;" parent="1" source="s3" target="d3" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="o6" style="endArrow=none;html=1;" parent="1" source="s4" target="d4" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="o7" style="endArrow=none;html=1;" parent="1" source="s5" target="d5" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="k1" value="ShowsPublished" style="endArrow=block;html=1;dashed=1;fontSize=9;" parent="1" source="d1b" target="k" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="k2" value="Seat*/Booking*" style="endArrow=block;html=1;dashed=1;fontSize=9;" parent="1" source="d2b" target="k" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="k3" value="Payment*" style="endArrow=block;html=1;dashed=1;fontSize=9;" parent="1" source="d3" target="k" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="k4" value="consume" style="endArrow=block;html=1;dashed=1;fontSize=9;" parent="1" source="k" target="d5" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
