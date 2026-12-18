@@ -1,0 +1,36 @@
+# WHY routes here: the gateway maps public paths to internal services. Services are never exposed directly.
+# Local: fixed ports. Later: lb://service-name via discovery (Eureka locally, K8s DNS in prod).
+# NOTE: predicate values are quoted block-list items. In a flow list [a,b] YAML would split "Path=/x,/y" at the comma.
+server:
+  port: 8080
+spring:
+  application:
+    name: gateway
+  cloud:
+    gateway:
+      routes:
+        - id: catalog
+          uri: http://localhost:8081
+          predicates:
+            - "Path=/api/v1/movies/**,/api/v1/shows/**,/api/v1/theatres/**"
+        - id: booking
+          uri: http://localhost:8082
+          predicates:
+            - "Path=/api/v1/holds/**,/api/v1/bookings/**,/api/v1/me/orders/**"
+        - id: payment
+          uri: http://localhost:8083
+          predicates:
+            - "Path=/api/v1/payments/**"
+        - id: user
+          uri: http://localhost:8084
+          predicates:
+            - "Path=/api/v1/me/bookmarks/**,/api/v1/me/profile/**"
+        - id: ticket
+          uri: http://localhost:8085
+          predicates:
+            - "Path=/api/v1/tickets/**"
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway

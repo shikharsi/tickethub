@@ -1,0 +1,12 @@
+# WHY application.yml: per-service config. Environment-specific values (DB urls, secrets) come from
+# env vars / Config Server / K8s secrets later, never hard-coded here.
+server:
+  port: 8083
+spring:
+  application:
+    name: payment-service          # name used by service discovery, logs and metrics
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info  # prometheus added when we do observability
